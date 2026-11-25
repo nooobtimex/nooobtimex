@@ -1,16 +1,17 @@
 import React from 'react'
 import ExperienceContent from '@/components/experience/ExperienceContent'
 import { pageMetadata } from '@/lib/seo'
+import { currentEntryId, experiencesData } from '@/common'
 
 export const metadata = pageMetadata({
 	path: '/career',
-	title: 'About',
+	title: 'Career',
 	description:
-		'Meet Kwan (NooobtimeX): CTO at RS TROPHY, co-founder of Thaibotic, and a software engineer building systems, robots, and a Roblox game.'
+		'Professional roles, freelance work, and education across the timeline — and the organizations behind them.'
 })
 
 const ExperiencePage: React.FC = () => {
-	return <ExperienceContent />
+	return <ExperienceContent nowId={currentEntryId(experiencesData, new Date())} />
 }
 
 export default ExperiencePage
