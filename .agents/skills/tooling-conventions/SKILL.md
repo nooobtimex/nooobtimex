@@ -39,8 +39,8 @@ copied verbatim from repo-kit. This repo's own pins, Dockerfile rules, CI specif
    every checkout).
 7. **One pinned Bun, moved together.** Pin Bun to an exact release (no range) and make every place that names it
    agree: `packageManager` in the root `package.json`, `.tool-versions`, the `oven/bun` tag in every Dockerfile, the CI
-   `bun-version`, and `@types/bun`. A Bun bump changes all of them in one commit; `local.md` lists the current
-   places and the script that cross-checks them.
+   `bun-version`, `engines.bun` and `@types/bun`. A Bun bump changes all of them in one commit; `check:agents` fails
+   when one differs from `packageManager`.
 8. **Colima, not Docker Desktop.** Local databases in containers (MongoDB, Redis) run on Colima
    (`brew install colima`). Docker Desktop's VM kernel can make `mongod` refuse to start, so the container crash-loops.
 9. **Dependency edits.** Re-run `bun install` right after editing a dependency so `bun.lock` changes with it. Dockerfiles
@@ -53,6 +53,9 @@ copied verbatim from repo-kit. This repo's own pins, Dockerfile rules, CI specif
     explicit exclusion. Frozen installs never re-resolve, so the guard does not touch CI or Docker.
 12. **Dockerfile install order.** `COPY` the root `package.json`, `bun.lock` and every workspace `package.json` first,
     then `bun install --frozen-lockfile`, then the sources, so the install layer caches until a manifest changes.
+13. **GitHub workflows.** An action outside `actions/*` is pinned to a full commit SHA with its release in a comment;
+    every workflow has a top-level `permissions:` block and never `write-all`; a `pull_request_target` or
+    `workflow_run` workflow never checks out the pull request's code. `check:agents` enforces all three.
 
 ## 3. Checklist
 
@@ -63,4 +66,4 @@ copied verbatim from repo-kit. This repo's own pins, Dockerfile rules, CI specif
 - [ ] `bun fmt` and `bun check` are clean
 - [ ] The repo gate passes; a Dockerfile change also builds with `docker build` (see [`local.md`](local.md))
 
-<!-- repo-kit: version=2026.11.17 hash=bbe65dbfab71 -->
+<!-- repo-kit: version=2026.12.04 hash=c29db67bcb91 -->
