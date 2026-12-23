@@ -80,6 +80,7 @@ export default function OpengraphImage() {
 				</div>
 			</div>
 		</div>,
-		{ ...size }
+		// Next 16.5 defaults to resvg, about five times slower here. Every image source is our own file.
+		{ ...size, renderer: 'sharp' }
 	)
 }

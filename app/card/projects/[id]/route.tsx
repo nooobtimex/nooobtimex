@@ -32,6 +32,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 
 	return new ImageResponse(<ProjectSquareCard project={project} cover={cover} />, {
 		width: CARD_SIZE,
-		height: CARD_SIZE
+		height: CARD_SIZE,
+		// Next 16.5 defaults to resvg, about five times slower here. Every image source is our own file.
+		renderer: 'sharp'
 	})
 }

@@ -94,6 +94,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 				<div style={{ display: 'flex', fontSize: 22, letterSpacing: 2, color: OG.muted }}>nooobtimex.me/blog</div>
 			</div>
 		</div>,
-		SIZE
+		// Next 16.5 defaults to resvg, about five times slower here. Every image source is our own file.
+		{ ...SIZE, renderer: 'sharp' }
 	)
 }

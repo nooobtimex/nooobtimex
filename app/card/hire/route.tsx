@@ -13,6 +13,8 @@ export const dynamic = 'force-static'
 export function GET() {
 	return new ImageResponse(<HireSquareCard />, {
 		width: CARD_SIZE,
-		height: CARD_SIZE
+		height: CARD_SIZE,
+		// Next 16.5 defaults to resvg, about five times slower here. Every image source is our own file.
+		renderer: 'sharp'
 	})
 }
