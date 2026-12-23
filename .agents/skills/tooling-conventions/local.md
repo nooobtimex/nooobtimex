@@ -5,22 +5,22 @@ workspaces, no CI gate; Railway builds the root `Dockerfile`.
 
 ## Pinned versions
 
-- Bun `1.4.4`, named in `package.json` › `packageManager` and the `Dockerfile` installer stage
-  (`oven/bun:1.4.4-slim`). The `readme-assets` workflow's `oven-sh/setup-bun` reads `packageManager`, so it has no
+- Bun `1.5.0`, named in `package.json` › `packageManager` and the `Dockerfile` installer stage
+  (`oven/bun:1.5.0-slim`). The `readme-assets` workflow's `oven-sh/setup-bun` reads `packageManager`, so it has no
   `bun-version` of its own. There is no `.tool-versions`, `engines.bun` or `@types/bun`.
 - Node `26`, named in `package.json` › `engines.node` (`26.x`) and the `Dockerfile` builder and runner stages
   (`node:26-slim`).
-- TypeScript is a deliberate pair: `typescript` is the `npm:@typescript/typescript6` alias (bin `tsc6`, what
-  `typescript-eslint` and `next build` load) and `@typescript/native` is `npm:typescript@^7` (bin `tsc`). Do not
-  "fix" `typescript` back to `typescript@7` until `typescript-eslint` supports TS 7 — that bump shipped once and was
-  reverted (`f9d1f92`). If `node_modules/typescript/package.json` is not `@typescript/typescript6`,
-  `bun remove typescript` and re-add the alias.
+- TypeScript is plain `typescript@^7`. There is no TypeScript 6 alias: `bun lint` replaced ESLint and typescript-eslint,
+  which were the only things that needed it.
+- `bun lint` reads `eslint.config.mjs`. `--no-script` is required (without it Bun runs the `lint` script again), the
+  config must name a parser called `typescript-eslint/parser`, and the empty `native` plugins are rules Bun runs
+  itself. `bun lint --no-script --doctor` lists what runs natively.
 - No cross-check script: a Bun bump is `packageManager` plus the `oven/bun` tag, by hand, in one commit.
 - `bunfig.toml` › `[install] minimumReleaseAge = "3d"` (the string form).
 
 ## Dockerfile
 
-- Three stages: **installer** (`oven/bun:1.4.4-slim`, `bun install --frozen-lockfile` from the manifests only),
+- Three stages: **installer** (`oven/bun:1.5.0-slim`, `bun install --frozen-lockfile` from the manifests only),
   **builder** (`node:26-slim` with the bun binary copied in, runs the gates and `next build`), **runner**
   (`node:26-slim`, `node server.js`). Never serve on Bun: the standalone server leaks RSS (oven-sh/bun#27514).
 - `MALLOC_ARENA_MAX` and `NODE_OPTIONS=--max-old-space-size` (0.6–0.75 × the service memory limit) are set in the

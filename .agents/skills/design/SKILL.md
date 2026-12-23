@@ -71,8 +71,8 @@ These are the design-system primitives — reach for them before writing a `<div
 
 ## 5. React Compiler rules are enforced (the compiler itself is not on)
 
-`next.config.ts` never sets `reactCompiler` — what is on is `eslint-plugin-react-hooks` v7, whose `recommended`
-config ships the compiler-derived rules as errors (`purity`, `set-state-in-effect`,
+`next.config.ts` never sets `reactCompiler` — what is on is the `eslint-plugin-react-hooks` v7 `recommended`
+set (`hooksRules` in `eslint.config.mjs`, run by `bun lint`), which has the compiler-derived rules as errors (`purity`, `set-state-in-effect`,
 `preserve-manual-memoization`, …). Practical effect is the same: avoid patterns the compiler rejects —
 hand-rolled `useCallback` / `useMemo`, synchronous setState in effects — and write plain components.
 

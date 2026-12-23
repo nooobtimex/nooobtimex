@@ -2,7 +2,7 @@
 
 > Wongsaphat Puangsorn's personal profile — a content-driven site with a **Cyberpunk 2077** visual theme
 > whose one job is winning freelance work: every "Hire me" control opens an email to him
-> (`personalData.hire.url`, a `mailto:`). Next.js 16 (App Router, Turbopack) · React 19 · TypeScript 7 (paired with TS 6)
+> (`personalData.hire.url`, a `mailto:`). Next.js 16 (App Router, Turbopack) · React 19 · TypeScript 7
 > · Tailwind v4 · shadcn/ui on Base UI · Bun. Fonts: Rajdhani (display), JetBrains Mono (mono), Noto Thai.
 > Deployed on **Railway** only. This repo is **public**.
 
@@ -26,21 +26,21 @@
 ## Delivery contract
 
 - Base branch: `main`.
-- Gate: `bun run gate` = `lint` (`eslint . --fix && bun fmt`) → `projects:check` → `build` (`icons:check` →
+- Gate: `bun run gate` = `lint` (`bun lint --no-script --fix && bun fmt`) → `projects:check` → `build` (`icons:check` →
   `typecheck` → `next build` → `links:check` → `seo:check` → `bundle:check`) → `check:agents`. Use
   `bun run build`, never `bun build` (Bun's own bundler builtin). `projects:check` is gate-only: it reads the
   `make-cover` table, and `.dockerignore` keeps `.agents/` out of the Railway build.
 - **Indentation is tabs** (`useTabs` in `.prettierrc`, which `bun fmt` reads — import order and Tailwind class order
   are built in, so no Prettier package is installed).
-- **Bun 1.4.4 is pinned** in `packageManager` and the Dockerfile's `oven/bun:1.4.4-slim` tag — move them together
+- **Bun 1.5.0 is pinned** in `packageManager` and the Dockerfile's `oven/bun:1.5.0-slim` tag — move them together
   (the `readme-assets` workflow's `setup-bun` reads `packageManager`). `bunfig.toml` holds `minimumReleaseAge = "3d"`,
   so an install refuses a package version published less than 3 days ago.
 - **Docker:** bun installs, node builds and node serves — never serve on Bun. Stages, memory caps, `.dockerignore`
   and the local `docker build` check: [`tooling-conventions`](.agents/skills/tooling-conventions/local.md).
 - **Ports:** this repo is `RR = 11`, so the web app is on `11000` (`bun run dev` and `bun run start` default to it) and the
   preview `start` server on `11800`. A worktree `n` runs `PORT=1100n bun run dev`.
-- **TypeScript 6 + 7 — the alias pair is deliberate.** Do **not** "fix" `typescript` back to `typescript@7`; why, and
-  how to repair it: [`tooling-conventions`](.agents/skills/tooling-conventions/local.md). `next.config.ts` sets
+- **TypeScript 7 only.** `bun lint` replaced ESLint, so the TypeScript 6 alias is gone; how the lint config works:
+  [`tooling-conventions`](.agents/skills/tooling-conventions/local.md). `next.config.ts` sets
   `typescript.ignoreBuildErrors`, so the type gate is `bun run typecheck` (`next typegen && bun check`) — never call
   `next build` alone.
 - Artifacts to regenerate and commit: `icons:generate` after an `icon:` change in `common/data`,
