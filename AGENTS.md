@@ -110,6 +110,8 @@ common/            the data layer — the single source of truth for all content
 components/cyber/  the design system · plus feature folders + ui/ (shadcn)
 lib/utils.ts       cn() + slugify/unslugify/formatExperienceDuration · lib/github.ts (token-free ISR)
 lib/icon-data.ts   server-side icon lookup → lib/og-icons.generated.json (see scripts/icons/)
+public/gold-enough/privacy.html   the privacy policy of the phone game Gold Enough. The app stores and the game link to
+                   it: never move or rename it. The source is `store/privacy.html` in the Gold-Enough repo
 scripts/icons/     generates that subset · the ONLY place @iconify-json/* may be imported
 .agents/skills/    the skills every AI tool loads (linked into .claude/skills for Claude Code)
 .claude/           Claude Code's launch.json and local settings
